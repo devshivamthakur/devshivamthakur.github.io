@@ -38,7 +38,7 @@ export const useCases = [
     icon: '⚡',
     title: 'Productivity Tools',
     desc: 'Task management, habit tracking, and workflow apps that make teams and individuals faster.',
-    example: 'Daily Task Tracker · Smart Attendance'
+    example: 'Daily Task Tracker · Health Habbit · Smart Attendance'
   },
   {
     id: 'finance',
@@ -202,6 +202,37 @@ export const products = [
       'Keyboard shortcuts, themes & smooth animations'
     ],
     stack: ['React 19', 'TanStack Start', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Framer Motion', 'Zod'],
+    status: 'Live',
+    year: '2026'
+  },
+  {
+    slug: 'health-habbit',
+    name: 'Health Habbit',
+    tagline: 'Calorie, Protein & Workout Tracker',
+    category: 'productivity',
+    categoryLabel: 'Productivity Tools',
+    badge: 'LIVE',
+    useCase:
+      'Track daily calories, protein, water and workouts in one fast, private app — no account, no backend.',
+    description:
+      'A privacy-first health tracking web app for logging daily calories and protein, planning workouts, and reviewing progress with streaks, charts and a body-weight trend — all stored locally in the browser.',
+    longDescription:
+      'Health Habbit is a React + Vite progressive web app for everyday nutrition and training. It lets you set daily calorie and protein targets, log food by meal, track water, and follow a weekly workout plan with per-set weight × reps logging, a rest timer, PR badges and custom exercises. History brings it together with adherence heatmaps, streaks, a body-weight trend line and CSV export. Everything lives in localStorage with no backend or account, with route-level code splitting, a service worker for offline use, and a light/dark theme.',
+    icon: '🥗',
+    gradient: 'linear-gradient(135deg, #22c55e, #0ea5e9)',
+    links: {
+      live: 'https://health-habbit.vercel.app/',
+      github: 'https://github.com/devshivamthakur/health-habbit'
+    },
+    features: [
+      'Daily calorie & protein targets with per-meal logging and water tracking',
+      'Weekly workout plans with set logging, rest timer, PR badges & custom exercises',
+      'History reports: adherence heatmap, streaks, body-weight trend & CSV export',
+      'Saved “My foods”, repeat-from-day, and undo for quick logging',
+      'Offline-ready PWA with service worker and route-level code splitting',
+      'Private by design — no account, all data stays in localStorage'
+    ],
+    stack: ['React 19', 'Vite', 'React Router', 'PWA', 'Service Worker', 'localStorage'],
     status: 'Live',
     year: '2026'
   },
