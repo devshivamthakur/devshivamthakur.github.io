@@ -10,6 +10,7 @@ import Blog from './pages/Blog.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Chatbot from './components/Chatbot.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -27,7 +28,7 @@ export default function App() {
     <div className="app">
       <ScrollToTop />
       {!isAboutPage && <Navbar />}
-      <main>
+      <main id="top">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
@@ -40,6 +41,7 @@ export default function App() {
         </Routes>
       </main>
       {!isAboutPage && <Footer />}
+      <Chatbot />
     </div>
   );
 }

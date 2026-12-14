@@ -32,7 +32,7 @@ export const blogs = [
     slug: 'self-improving-ai-agents-how-feedback-loops-turn-llm-systems-into-continuously-learning-machines-54fd5a4bf920',
     title: 'Self-Improving AI Agents: How Feedback Loops Turn LLM Systems into Continuously Learning Machines',
     excerpt:
-      'You ship an AI agent. It works well on day one. By day thirty, it\'s making the same mistakes it made on day one — the same hallucinations, the same outdated answers, the same blind spots in your knowledge base. Nothing has changed, because nothing was designed to change.',
+      'You ship an AI agent. It works well on day one. By day thirty, it\'s making the same mistakes it made on day one: the same hallucinations, the same outdated answers, the same blind spots in your knowledge base. Nothing has changed, because nothing was designed to change.',
     date: 'Aug 2026',
     claps: 167,
     readingTime: '9 min'

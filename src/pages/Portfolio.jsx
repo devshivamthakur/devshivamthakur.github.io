@@ -1,70 +1,74 @@
-import { portfolioProjects, products, skills } from '../data/site.js';
+import { useState } from 'react';
+import { products, portfolioProjects, skills } from '../data/site.js';
 import ProjectCard from '../components/ProjectCard.jsx';
-import Reveal from '../components/Reveal.jsx';
-import SectionHeading from '../components/SectionHeading.jsx';
 
-const types = ['All', 'Enterprise', 'Open Source', 'Mobile App', 'Full Stack', 'Web App'];
+const types = ['All', ...new Set(portfolioProjects.map((p) => p.type))];
 
 export default function Portfolio() {
+  const [filter, setFilter] = useState('All');
+
   const all = [...products, ...portfolioProjects];
+  const shown = filter === 'All' ? all : all.filter((p) => p.type === filter);
 
   return (
     <div className="page">
-      <section className="page-hero">
-        <div className="orb orb-3" />
-        <div className="container">
-          <SectionHeading
-            label="// Portfolio"
-            title={<>A track record of <span>shipping</span></>}
-            sub="Products, enterprise platforms and open-source projects — every one of them with a link to try it live."
-          />
-          <Reveal>
-            <div className="portfolio-types">
-              {types.map((t) => (
-                <span key={t} className="type-chip">{t}</span>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section--alt">
-        <div className="container">
-          <div className="cards-grid">
-            {all.map((p) => (
-              <Reveal key={p.slug}>
-                <ProjectCard 
-                  project={p} 
-                  to={p.category ? `/products/${p.slug}` : undefined} 
-                  showGitHub 
-                  showSkills 
-                />
-              </Reveal>
+      <section className="section page-hero">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="t-label">Portfolio</p>
+            <h2>A record of shipped work.</h2>
+            <p className="lede">Enterprise platforms, published apps and open-source RAG tooling. Every entry has a link you can follow.</p>
+          </div>
+          <div className="filter-row">
+            {types.map((t) => (
+              <button
+                key={t}
+                type="button"
+                className={`filter-chip${filter === t ? ' is-active' : ''}`}
+                onClick={() => setFilter(t)}
+                aria-pressed={filter === t}
+              >
+                {t}
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SKILLS — GitHub links & skills live only on this page */}
+      <section className="section section--surface">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="t-label">Projects</p>
+            <h2>Products and platforms.</h2>
+          </div>
+          <div className="card-grid-3" style={{ marginTop: 'var(--s-6)' }}>
+            {shown.map((p) => (
+              <ProjectCard
+                key={p.slug}
+                project={p}
+                to={p.category ? `/products/${p.slug}` : undefined}
+                showSkills
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section">
-        <div className="container">
-          <SectionHeading
-            label="// Skills"
-            title={<>Skills & <span>capabilities</span></>}
-            sub="The technologies and expertise behind every project in this portfolio."
-          />
-          <div className="skills-grid">
-            {Object.entries(skills).map(([group, tags], i) => (
-              <Reveal key={group} delay={i * 60}>
-                <div className="skills-box">
-                  <div className="skill-group-label">{group}</div>
-                  <div className="skill-tags">
-                    {tags.map((t) => (
-                      <span key={t} className="skill-tag">{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+        <div className="wrap">
+          <div className="section-head">
+            <p className="t-label">Toolkit</p>
+            <h2>Skills by area.</h2>
+            <p className="lede">The technologies behind the work above, grouped by what they do.</p>
+          </div>
+          <div className="card-grid-2" style={{ marginTop: 'var(--s-6)' }}>
+            {Object.entries(skills).map(([group, tags]) => (
+              <article className="card" key={group}>
+                <h3>{group}</h3>
+                <ul className="stack" style={{ marginTop: 'var(--s-4)' }}>
+                  {tags.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </article>
             ))}
           </div>
         </div>

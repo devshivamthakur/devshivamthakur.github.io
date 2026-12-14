@@ -58,7 +58,7 @@ export const useCases = [
     id: 'dev-tools',
     icon: '🔗',
     title: 'Developer Tools',
-    desc: 'Utilities and platforms for developers — link management, APIs, and deployment-ready stacks.',
+    desc: 'Utilities and platforms for developers, including link management, APIs, and deployment-ready stacks.',
     example: 'URL Shortener · REST APIs'
   },
   {
@@ -72,12 +72,43 @@ export const useCases = [
 
 export const products = [
   {
+    slug: 'insightstream',
+    name: 'AI News Aggregator',
+    tagline: 'InsightStream — AI news, summarized and delivered',
+    category: 'content-media',
+    categoryLabel: 'Content & Media Intelligence',
+    badge: 'FLAGSHIP',
+    useCase:
+      'Never miss AI industry news — automatic aggregation, LLM summaries and personalized email digests.',
+    description:
+      'Automated news intelligence platform that fetches AI news from RSS feeds and YouTube, summarizes and categorizes items with an LLM, and sends personalized email digests based on user interests.',
+    longDescription:
+      'InsightStream is a production-grade FastAPI service. It ingests from RSS feeds and YouTube channels (sources stored in PostgreSQL, synced via a one-shot default sync), analyzes every article with OpenAI-powered titles, summaries and categories, and emails personalized digests on a daily schedule via APScheduler. Users register and sign in with JWT; a React companion web app manages profiles and subscriptions. Deployable with Docker and pre-configured for Render.',
+    icon: '📰',
+    gradient: 'linear-gradient(135deg, #059669, #0ea5e9)',
+    links: {
+      live: 'https://ai-news-insightstream.vercel.app/',
+      github: 'https://github.com/devshivamthakur/ai-news-aggregater'
+    },
+    features: [
+      'Multi-source ingestion: RSS feeds + YouTube channels',
+      'OpenAI-powered titles, summaries & categorization',
+      'Personalized SMTP email digests (Jinja2 templates)',
+      'JWT authentication & digest subscription management',
+      'APScheduler daily aggregation in your timezone',
+      'Docker Compose + Render-ready deployment'
+    ],
+    stack: ['FastAPI', 'Python', 'PostgreSQL', 'OpenAI', 'JWT', 'APScheduler', 'Docker', 'React'],
+    status: 'Live',
+    year: '2026'
+  },
+  {
     slug: 'careerai',
     name: 'CareerAI',
     tagline: 'AI-Powered Job Application Assistant',
     category: 'ai-assistants',
     categoryLabel: 'AI Assistants & Agents',
-    badge: 'FLAGSHIP',
+    badge: 'LIVE',
     useCase:
       'Help candidates land jobs 3x faster with ATS-optimized resumes, cover letters and interview prep.',
     description:
@@ -141,37 +172,6 @@ export const products = [
     ],
     stack: ['Python', 'FastAPI', 'TypeScript', 'React', 'RAG', 'KaTeX'],
     status: 'In Development',
-    year: '2026'
-  },
-  {
-    slug: 'insightstream',
-    name: 'InsightStream',
-    tagline: 'AI News Aggregator & Digest',
-    category: 'content-media',
-    categoryLabel: 'Content & Media Intelligence',
-    badge: 'LIVE',
-    useCase:
-      'Never miss AI industry news — automatic aggregation, LLM summaries and personalized email digests.',
-    description:
-      'Automated news intelligence platform that fetches AI news from RSS feeds and YouTube, summarizes and categorizes items with an LLM, and sends personalized email digests based on user interests.',
-    longDescription:
-      'InsightStream is a production-grade FastAPI service. It ingests from RSS feeds and YouTube channels (sources stored in PostgreSQL, synced via a one-shot default sync), analyzes every article with OpenAI-powered titles, summaries and categories, and emails personalized digests on a daily schedule via APScheduler. Users register and sign in with JWT; a React companion web app manages profiles and subscriptions. Deployable with Docker and pre-configured for Render.',
-    icon: '📰',
-    gradient: 'linear-gradient(135deg, #059669, #0ea5e9)',
-    links: {
-      live: 'https://ai-news-insightstream.vercel.app/',
-      github: 'https://github.com/devshivamthakur/ai-news-aggregater'
-    },
-    features: [
-      'Multi-source ingestion: RSS feeds + YouTube channels',
-      'OpenAI-powered titles, summaries & categorization',
-      'Personalized SMTP email digests (Jinja2 templates)',
-      'JWT authentication & digest subscription management',
-      'APScheduler daily aggregation in your timezone',
-      'Docker Compose + Render-ready deployment'
-    ],
-    stack: ['FastAPI', 'Python', 'PostgreSQL', 'OpenAI', 'JWT', 'APScheduler', 'Docker', 'React'],
-    status: 'Live',
     year: '2026'
   },
   {
@@ -341,7 +341,7 @@ export const portfolioProjects = [
     type: 'Enterprise',
     useCase: 'GenAI customer support at 10M+ user scale',
     description:
-      'Core contributor on the Vi telecom super-app — India’s leading telecom platform. Built the RAG-based chatbot backend for real-time customer support and integrated a GenAI conversational assistant.',
+      'Core contributor on the Vi telecom super-app, India’s leading telecom platform. Built the RAG-based chatbot backend for real-time customer support and integrated a GenAI conversational assistant.',
     icon: '📱',
     gradient: 'linear-gradient(135deg, #10b981, #059669)',
     links: {
@@ -364,7 +364,7 @@ export const portfolioProjects = [
     type: 'Enterprise',
     useCase: 'AI matching for 1M+ seafarers',
     description:
-      'AI-powered maritime recruitment platform connecting 1M+ seafarers to jobs. Features Sea Buddy — a 24/7 AI maritime assistant covering cargo handling, navigation, SOLAS/MARPOL compliance and career mentorship.',
+      'AI-powered maritime recruitment platform connecting 1M+ seafarers to jobs. It features Sea Buddy, a 24/7 AI maritime assistant covering cargo handling, navigation, SOLAS/MARPOL compliance and career mentorship.',
     icon: '⚓',
     gradient: 'linear-gradient(135deg, #0ea5e9, #10b981)',
     links: {},

@@ -1,66 +1,55 @@
 import { blogs, mediumProfile } from '../data/blog.js';
 import { profile } from '../data/site.js';
-import Reveal from '../components/Reveal.jsx';
-import SectionHeading from '../components/SectionHeading.jsx';
 
 export default function Blog() {
   return (
     <div className="page">
-      <section className="page-hero">
-        <div className="orb orb-1" />
-        <div className="container">
-          <SectionHeading
-            label="// Blog"
-            title={<>Engineering <span>articles</span></>}
-            sub="Practical, production-focused writing on LLMs, RAG, AI agents and building GenAI software that works."
-          />
-
-          <Reveal>
-            <a
-              href={mediumProfile.url}
-              target="_blank"
-              rel="noreferrer"
-              className="medium-profile"
-            >
-              <span className="medium-avatar">M</span>
-              <span className="medium-info">
-                <strong>{profile.name}</strong>
-                <span className="mono">{mediumProfile.handle}</span>
-              </span>
-              <span className="medium-stats">
-                <span>👏 {mediumProfile.totalClaps} claps</span>
-                <span>✍️ {blogs.length} articles</span>
-              </span>
-              <span className="medium-follow">Follow on Medium →</span>
-            </a>
-          </Reveal>
+      <section className="section page-hero">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="t-label">Writing</p>
+            <h2>Engineering articles.</h2>
+            <p className="lede">Practical notes on LLMs, RAG, agents and evaluation, published on Medium.</p>
+          </div>
+          <a
+            className="card"
+            href={mediumProfile.url}
+            target="_blank"
+            rel="noreferrer"
+            style={{ maxWidth: 640, marginTop: 'var(--s-6)' }}
+          >
+            <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--s-4)' }}>
+              <strong>{profile.name}</strong>
+              <span className="mono muted">{mediumProfile.handle}</span>
+            </span>
+            <span className="muted">{blogs.length} articles · {mediumProfile.totalClaps} claps on Medium</span>
+            <span className="link">Read on Medium</span>
+          </a>
         </div>
       </section>
 
-      <section className="section section--alt">
-        <div className="container">
-          <div className="blog-list">
-            {blogs.map((b, i) => (
-              <Reveal key={b.slug} delay={Math.min(i, 5) * 50}>
-                <a
-                  className="blog-row"
-                  href={`https://medium.com/${mediumProfile.handle}/${b.slug}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="blog-row-index mono">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="blog-row-body">
-                    <span className="blog-card-meta">
-                      <span className="mono">{b.date}</span>
-                      <span>👏 {b.claps}</span>
-                      <span className="mono">{b.readingTime}</span>
-                    </span>
-                    <strong>{b.title}</strong>
-                    <span className="blog-row-excerpt">{b.excerpt}</span>
-                  </span>
-                  <span className="blog-row-arrow">→</span>
-                </a>
-              </Reveal>
+      <section className="section section--surface">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="t-label">Archive</p>
+            <h2>All articles.</h2>
+          </div>
+          <div className="blog-list" style={{ marginTop: 'var(--s-6)' }}>
+            {blogs.map((b) => (
+              <a
+                key={b.slug}
+                href={`${mediumProfile.url}/${b.slug}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="meta">
+                  <span>{b.date}</span>
+                  <span>{b.readingTime} read</span>
+                  <span>{b.claps} claps</span>
+                </span>
+                <h4>{b.title}</h4>
+                <p>{b.excerpt}</p>
+              </a>
             ))}
           </div>
         </div>

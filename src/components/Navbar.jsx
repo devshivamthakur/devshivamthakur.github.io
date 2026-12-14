@@ -12,71 +12,58 @@ const links = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
+  useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
+    document.body.classList.toggle('nav-locked', open);
+    return () => document.body.classList.remove('nav-locked');
+  }, [open]);
 
   return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-      <div className="nav-inner">
-        <Link to="/" className="nav-logo">
-          <span className="nav-logo-mark">⚡</span>
-          <span>{profile.brand}</span>
+    <header className={`nav nav--centre${open ? ' is-open' : ''}`}>
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#top">Skip to content</a>
+        <Link to="/" className="nav__logo" aria-label="Shivam.dev home">
+          <span className="mark" data-mark="stack" aria-hidden="true" />
+          <span>Shivam.dev</span>
         </Link>
 
-        <nav className="nav-links">
+        <nav className="nav__links" aria-label="Main">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
-              className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}
               end={l.to === '/'}
+              className="nav__link"
+              aria-current={location.pathname === l.to ? 'page' : undefined}
+              onClick={() => setOpen(false)}
             >
               {l.label}
             </NavLink>
           ))}
         </nav>
 
-        <div className="nav-actions">
-          <a href={profile.email.startsWith('mailto') ? profile.email : `mailto:${profile.email}`} className="btn btn--sm btn--primary nav-cta">
-            Hire Me
-          </a>
-          <button
-            className={`nav-burger ${open ? 'nav-burger--open' : ''}`}
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+        <div className="nav__actions">
+          <a className="btn btn--primary" href={`mailto:${profile.email}`}>Hire me</a>
         </div>
-      </div>
 
-      <div className={`nav-mobile ${open ? 'nav-mobile--open' : ''}`}>
-        {links.map((l) => (
-          <NavLink
-            key={l.to}
-            to={l.to}
-            className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}
-            end={l.to === '/'}
-          >
-            {l.label}
-          </NavLink>
-        ))}
-        <a href={`mailto:${profile.email}`} className="btn btn--primary btn--block">
-          Hire Me
-        </a>
+        <button
+          className="nav__toggle"
+          type="button"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            {open ? (
+              <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            ) : (
+              <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            )}
+          </svg>
+        </button>
       </div>
     </header>
   );

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { products, portfolioProjects, useCases } from '../data/site.js';
-import Reveal from '../components/Reveal.jsx';
+import ProjectCard from '../components/ProjectCard.jsx';
 import NotFound from './NotFound.jsx';
 
 const allProjects = [...products, ...portfolioProjects];
@@ -15,148 +15,122 @@ export default function ProductDetail() {
   const related = products
     .filter((p) => p.category === project.category && p.slug !== slug)
     .slice(0, 2);
+  const links = project.links || {};
 
   return (
     <div className="page">
-      <section className="detail-hero" style={{ '--card-grad': project.gradient }}>
-        <div className="orb orb-2" />
-        <div className="container">
-          <Reveal>
-            <nav className="breadcrumb">
-              <Link to={isProduct ? '/products' : '/portfolio'}>
-                {isProduct ? 'Products' : 'Portfolio'}
-              </Link>
-              <span>/</span>
-              <span>{project.name}</span>
-            </nav>
-          </Reveal>
+      <section className="section page-hero">
+        <div className="wrap">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link to={isProduct ? '/products' : '/portfolio'}>
+              {isProduct ? 'Products' : 'Portfolio'}
+            </Link>
+            <span>/</span>
+            <span aria-current="page">{project.name}</span>
+          </nav>
 
           <div className="detail-grid">
             <div>
-              <Reveal>
-                <div className="detail-top">
-                  <div className="card-icon card-icon--lg" aria-hidden="true">
-                    {project.icon}
-                  </div>
-                  {project.badge && <span className="card-badge">{project.badge}</span>}
-                  {project.status && project.badge === undefined && (
-                    <span className="card-badge card-badge--soft">{project.status}</span>
-                  )}
-                </div>
-                <h1 className="detail-title">{project.name}</h1>
-                <p className="detail-tagline">{project.tagline}</p>
-                <p className="detail-desc">{project.description}</p>
-              </Reveal>
-
-              <Reveal delay={100}>
-                <div className="detail-actions">
-                  {project.links.live && (
-                    <a href={project.links.live} target="_blank" rel="noreferrer" className="btn btn--primary btn--lg">
-                      ▶ Launch Platform
-                    </a>
-                  )}
-                  {project.links.demo && (
-                    <a href={project.links.demo} target="_blank" rel="noreferrer" className="btn btn--primary btn--lg">
-                      ▶ Watch Demo
-                    </a>
-                  )}
-                  {project.links.appStore && (
-                    <a href={project.links.appStore} target="_blank" rel="noreferrer" className="btn btn--primary btn--lg">
-                      ▶ Install App
-                    </a>
-                  )}
-                  {project.links.playStore && (
-                    <a href={project.links.playStore} target="_blank" rel="noreferrer" className="btn btn--primary btn--lg">
-                      ▶ Play Store
-                    </a>
-                  )}
-                </div>
-              </Reveal>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--s-4)', marginBottom: 'var(--s-4)' }}>
+                <span className="proj__icon" style={{ width: 64, height: 64, fontSize: 30 }} aria-hidden="true">
+                  {project.icon}
+                </span>
+                {(project.badge || project.status) && (
+                  <span className="proj__badge">{project.badge || project.status}</span>
+                )}
+              </div>
+              <h1 className="detail-title">{project.name}</h1>
+              <p className="lede">{project.tagline}</p>
+              <p className="muted">{project.description}</p>
+              <div className="btn-row" style={{ marginTop: 'var(--s-6)' }}>
+                {links.live && (
+                  <a className="btn btn--primary" href={links.live} target="_blank" rel="noreferrer">Launch app</a>
+                )}
+                {links.demo && (
+                  <a className="btn btn--primary" href={links.demo} target="_blank" rel="noreferrer">Watch demo</a>
+                )}
+                {links.appStore && (
+                  <a className="btn btn--primary" href={links.appStore} target="_blank" rel="noreferrer">Install app</a>
+                )}
+                {links.playStore && (
+                  <a className="btn btn--primary" href={links.playStore} target="_blank" rel="noreferrer">Play Store</a>
+                )}
+                {links.github && (
+                  <a className="btn btn--secondary" href={links.github} target="_blank" rel="noreferrer">View source</a>
+                )}
+              </div>
             </div>
 
-            <Reveal delay={120}>
-              <aside className="detail-aside">
-                <div className="aside-item">
-                  <span className="aside-label">Use Case</span>
-                  <span className="aside-value">{project.useCase}</span>
-                </div>
-                <div className="aside-item">
-                  <span className="aside-label">Category</span>
-                  <span className="aside-value">
-                    {useCase ? `${useCase.icon} ${useCase.title}` : project.categoryLabel || '—'}
-                  </span>
-                </div>
-                <div className="aside-item">
-                  <span className="aside-label">Status</span>
-                  <span className="aside-value">{project.status || '—'}</span>
-                </div>
-                <div className="aside-item">
-                  <span className="aside-label">Year</span>
-                  <span className="aside-value">{project.year || '—'}</span>
-                </div>
-              </aside>
-            </Reveal>
+            <dl className="detail-aside" style={{ margin: 0 }}>
+              <div>
+                <dt>Use case</dt>
+                <dd>{project.useCase}</dd>
+              </div>
+              <div>
+                <dt>Category</dt>
+                <dd>
+                  {useCase
+                    ? `${useCase.icon} ${useCase.title}`
+                    : project.categoryLabel || project.type || 'Independent project'}
+                </dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{project.status || 'Current'}</dd>
+              </div>
+              <div>
+                <dt>Year</dt>
+                <dd>{project.year || 'Not specified'}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container detail-body">
-          <Reveal>
-            <h2 className="detail-h2">Overview</h2>
-            <p className="detail-long">{project.longDescription || project.description}</p>
-          </Reveal>
+      <section className="section section--surface">
+        <div className="wrap">
+          <div className="detail-body">
+            <h2>Overview</h2>
+            <p className="lede">{project.longDescription || project.description}</p>
 
-          <Reveal delay={80}>
-            <h2 className="detail-h2">Key Features</h2>
+            <h2>Key features</h2>
             <ul className="feature-list">
               {project.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
-          </Reveal>
 
-          <Reveal delay={120}>
-            <h2 className="detail-h2">Tech Stack</h2>
-            <div className="card-stack detail-stack">
+            <h2>Tech stack</h2>
+            <ul className="stack">
               {project.stack.map((s) => (
-                <span key={s} className="stack-tag">{s}</span>
+                <li key={s}>{s}</li>
               ))}
-            </div>
-          </Reveal>
+            </ul>
 
-          {project.links.images && project.links.images.length > 0 && (
-            <Reveal delay={160}>
-              <h2 className="detail-h2">Screenshots</h2>
-              <div className="screenshot-grid">
-                {project.links.images.map((src) => (
-                  <img key={src} src={src} alt={`${project.name} screenshot`} loading="lazy" />
-                ))}
-              </div>
-            </Reveal>
-          )}
+            {links.images && links.images.length > 0 && (
+              <>
+                <h2>Screenshots</h2>
+                <div className="shots">
+                  {links.images.map((src) => (
+                    <img key={src} src={src} alt={`${project.name} screenshot`} loading="lazy" />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="section section--alt">
-          <div className="container">
-            <Reveal>
-              <h2 className="detail-h2">Related Products</h2>
-            </Reveal>
-            <div className="cards-grid">
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <p className="t-label">Keep reading</p>
+              <h2>Related products.</h2>
+            </div>
+            <div className="card-grid-3" style={{ marginTop: 'var(--s-6)' }}>
               {related.map((p) => (
-                <Reveal key={p.slug}>
-                  <div className="related-card">
-                    <Link to={`/products/${p.slug}`} className="related-link">
-                      <span className="related-icon">{p.icon}</span>
-                      <span>
-                        <strong>{p.name}</strong>
-                        <small>{p.tagline}</small>
-                      </span>
-                    </Link>
-                  </div>
-                </Reveal>
+                <ProjectCard key={p.slug} project={p} to={`/products/${p.slug}`} showSkills />
               ))}
             </div>
           </div>

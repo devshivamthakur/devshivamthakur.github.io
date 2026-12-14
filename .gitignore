@@ -6,3 +6,9 @@ dist/
 
 # Published build (copied to root by `npm run publish`)
 assets/
+marketing/
+.agents
+*-lock.json
+# macOS
+.DS_Store
+.taste-skill

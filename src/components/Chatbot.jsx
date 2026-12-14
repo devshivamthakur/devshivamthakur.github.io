@@ -8,7 +8,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: "Hi! I'm Shivam's portfolio assistant. Ask me anything about his skills, projects, or experience!",
+      content: "Hi! I'm Shivam's portfolio assistant. Ask me about his AI products, projects, skills, or experience!",
     },
   ]);
   const [input, setInput] = useState('');
@@ -114,6 +114,16 @@ export default function Chatbot() {
               });
             }
             if (data.finish_reason === 'stop') {
+              if (data.sources?.length) {
+                setMessages((prev) => {
+                  const updated = [...prev];
+                  const last = updated[updated.length - 1];
+                  if (last?.role === 'assistant') {
+                    updated[updated.length - 1] = { ...last, sources: data.sources };
+                  }
+                  return updated;
+                });
+              }
               break;
             }
           } catch {
@@ -152,7 +162,7 @@ export default function Chatbot() {
     setMessages([
       {
         role: 'assistant',
-        content: "Hi! I'm Shivam's portfolio assistant. Ask me anything about his skills, projects, or experience!",
+        content: "Hi! I'm Shivam's portfolio assistant. Ask me about his AI products, projects, skills, or experience!",
       },
     ]);
     setSessionId(null);
@@ -212,15 +222,22 @@ export default function Chatbot() {
               )}
               <div className="chatbot-message-bubble">
                 {msg.role === 'assistant' ? (
-                  <div className="chatbot-markdown">
-                    {msg.content ? (
-                      <ReactMarkdown>{msg.content}</ReactMarkdown>
-                    ) : isLoading && idx === messages.length - 1 ? (
-                      <span className="chatbot-typing">
-                        <span /><span /><span />
-                      </span>
-                    ) : null}
-                  </div>
+                  <>
+                    <div className="chatbot-markdown">
+                      {msg.content ? (
+                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                      ) : isLoading && idx === messages.length - 1 ? (
+                        <span className="chatbot-typing">
+                          <span /><span /><span />
+                        </span>
+                      ) : null}
+                    </div>
+                    {msg.sources?.length > 0 && (
+                      <div className="chatbot-sources">
+                        Sources: {msg.sources.join(' · ')}
+                      </div>
+                    )}
+                  </>
                 ) : (
                   msg.content
                 )}

@@ -2,65 +2,42 @@ import { Link } from 'react-router-dom';
 
 function linkButtons(links) {
   const out = [];
-  if (links.live) out.push({ href: links.live, label: 'Launch Platform', kind: 'live' });
-  if (links.demo) out.push({ href: links.demo, label: 'Demo', kind: 'live' });
-  if (links.appStore) out.push({ href: links.appStore, label: 'Install App', kind: 'live' });
-  if (links.playStore) out.push({ href: links.playStore, label: 'Play Store', kind: 'live' });
-  if (links.github) out.push({ href: links.github, label: 'GitHub', kind: 'github' });
+  if (links.live) out.push({ href: links.live, label: 'Live app' });
+  if (links.demo) out.push({ href: links.demo, label: 'Watch demo' });
+  if (links.appStore) out.push({ href: links.appStore, label: 'Install app' });
+  if (links.playStore) out.push({ href: links.playStore, label: 'Play Store' });
+  if (links.github) out.push({ href: links.github, label: 'Source code' });
   return out;
 }
 
-export default function ProjectCard({ project, to, showGitHub = false, showSkills = false }) {
+export default function ProjectCard({ project, to, showGitHub = true, showSkills = false }) {
   let buttons = linkButtons(project.links);
-  if (!showGitHub) {
-    buttons = buttons.filter((b) => b.kind !== 'github');
-  }
+  if (!showGitHub) buttons = buttons.filter((b) => b.label !== 'Source code');
 
   return (
-    <article className="card" style={{ '--card-grad': project.gradient }}>
-      <div className="card-glow" />
-      <div className="card-top">
-        <div className="card-icon" aria-hidden="true">{project.icon}</div>
-        {project.badge && <span className="card-badge">{project.badge}</span>}
-        {project.status && project.badge === undefined && (
-          <span className="card-badge card-badge--soft">{project.status}</span>
-        )}
+    <article className="card proj">
+      <div className="proj__top">
+        <span className="proj__icon" aria-hidden="true">{project.icon}</span>
+        {(project.badge || project.status) && <span className="proj__badge">{project.badge || project.status}</span>}
       </div>
-
-      <h3 className="card-title">
-        {to ? <Link to={to}>{project.name}</Link> : project.name}
-      </h3>
-      <p className="card-tagline">{project.tagline}</p>
-      <p className="card-desc">{project.description}</p>
-
+      <div className="proj__visual" aria-hidden="true" style={{ '--proj-g': project.gradient }}>
+        <span className="proj__vbar" /><span className="proj__vbar proj__vbar--2" /><span className="proj__vbar proj__vbar--3" />
+        <span className="proj__vchip">{project.status || project.year}</span>
+      </div>
+      {to ? <h3><Link to={to} className="card-link">{project.name}</Link></h3> : <h3>{project.name}</h3>}
+      <span className="proj__tag">{project.tagline}</span>
+      <p className="proj__desc">{project.description}</p>
       {showSkills && project.stack && (
-        <div className="card-stack">
-          {project.stack.slice(0, 5).map((s) => (
-            <span key={s} className="stack-tag">{s}</span>
-          ))}
-          {project.stack.length > 5 && (
-            <span className="stack-tag stack-tag--more">+{project.stack.length - 5}</span>
-          )}
-        </div>
+        <ul className="stack">
+          {project.stack.slice(0, 5).map((s) => <li key={s}>{s}</li>)}
+          {project.stack.length > 5 && <li>+{project.stack.length - 5}</li>}
+        </ul>
       )}
-
-      <div className="card-links">
-        {to && (
-          <Link to={to} className="card-link card-link--primary">
-            Explore Architecture →
-          </Link>
-        )}
-        {buttons.map((b) =>
-          b.kind === 'live' ? (
-            <a key={b.label} href={b.href} target="_blank" rel="noreferrer" className="card-link card-link--live">
-              ▶ {b.label}
-            </a>
-          ) : (
-            <a key={b.label} href={b.href} target="_blank" rel="noreferrer" className="card-link card-link--ghost">
-              ⌥ {b.label}
-            </a>
-          )
-        )}
+      <div className="proj__links">
+        {to && <Link to={to} className="card-link">See details →</Link>}
+        {buttons.slice(0, 2).map((b) => (
+          <a key={b.label} href={b.href} target="_blank" rel="noreferrer">{b.label}</a>
+        ))}
       </div>
     </article>
   );
