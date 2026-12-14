@@ -33,6 +33,13 @@ if (existsSync(DIST_ASSETS)) {
 }
 copyFileSync(path.join(DIST, 'index.html'), SRC_HTML);
 
+// The design kit is copied from public/kit into dist/kit by Vite. Keep a root
+// copy too, so the page served from the repo root can resolve /kit/* as well.
+const DIST_KIT = path.join(DIST, 'kit');
+const ROOT_KIT = path.join(root, 'kit');
+rmSync(ROOT_KIT, { recursive: true, force: true });
+if (existsSync(DIST_KIT)) cpSync(DIST_KIT, ROOT_KIT, { recursive: true });
+
 // 5. Create 404.html from built index.html for SPA fallback on GitHub Pages
 const DEST_404 = path.join(root, '404.html');
 copyFileSync(path.join(DIST, 'index.html'), DEST_404);
